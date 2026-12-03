@@ -337,3 +337,7 @@ See the CONTRIBUTING file for information about how to help out.
 ## License
 
 fastText is MIT-licensed.
+
+## Reproducing Table 1 (AG News)
+
+`python3 scripts/reproduce_agnews.py [metrics.json]` builds fastText, downloads AG News, trains unigram and bigram models (dim 10, lr 0.25, 5 epochs) and writes test accuracy (%) to a JSON file. Paper: 91.5 (unigram), 92.5 (bigram). Needs g++, make, python3 and internet.
