@@ -2,6 +2,7 @@
 # Reproduce Table 1 (AG News) of "Bag of Tricks for Efficient Text Classification".
 # Usage: ./reproduce_agnews.sh <unigram|bigram>  -> writes metrics_<mode>.json (accuracy in [0,1])
 set -euo pipefail
+# LR env var overrides learning rate (upstream default is 0.1)
 cd "$(dirname "$0")"
 MODE="${1:?usage: $0 unigram|bigram}"
 case "$MODE" in unigram) NG=1;; bigram) NG=2;; *) echo "bad mode" >&2; exit 2;; esac
@@ -19,7 +20,7 @@ with open(sys.argv[1], newline='', encoding='utf-8') as f, open(sys.argv[2], 'w'
         o.write("__label__%s %s\n" % (lab, " ".join(t.split())))
 PY
 done
-./fasttext supervised -input "$D/train.txt" -output "$D/model_$MODE" -dim 10 -lr 0.25 \
+./fasttext supervised -input "$D/train.txt" -output "$D/model_$MODE" -dim 10 -lr "${LR:-0.25}" \
   -epoch 5 -wordNgrams "$NG" -bucket 10000000 -minCount 1 -loss softmax -thread 4 -seed 1
 OUT=$(./fasttext test "$D/model_$MODE.bin" "$D/test.txt")
 echo "$OUT"
